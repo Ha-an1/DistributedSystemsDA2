@@ -1,0 +1,635 @@
+[
+    {
+        "id": "3361027cc6a4295c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "inject_energy",
+        "type": "inject",
+        "z": "3361027cc6a4295c",
+        "name": "Simulate Energy",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "4",
+        "once": true,
+        "onceDelay": 0.1,
+        "payloadType": "date",
+        "x": 250,
+        "y": 140,
+        "wires": [
+            [
+                "func_energy"
+            ]
+        ]
+    },
+    {
+        "id": "func_energy",
+        "type": "function",
+        "z": "3361027cc6a4295c",
+        "name": "Generate Energy (W)",
+        "func": "msg.payload = Math.floor(Math.random()*800+100);\nreturn msg;",
+        "outputs": 1,
+        "x": 450,
+        "y": 140,
+        "wires": [
+            [
+                "mqtt_pub_energy"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_pub_energy",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "Pub Energy",
+        "topic": "home/energy",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "abc67af25316df69",
+        "x": 670,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "mqtt_sub_energy",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "Sub Energy",
+        "topic": "home/energy",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "d6361c99729a4230",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 250,
+        "y": 200,
+        "wires": [
+            [
+                "ui_energy_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "inject_temp",
+        "type": "inject",
+        "z": "3361027cc6a4295c",
+        "name": "Simulate Temp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "once": true,
+        "onceDelay": 0.1,
+        "payloadType": "date",
+        "x": 250,
+        "y": 280,
+        "wires": [
+            [
+                "func_temp"
+            ]
+        ]
+    },
+    {
+        "id": "func_temp",
+        "type": "function",
+        "z": "3361027cc6a4295c",
+        "name": "Generate Temp",
+        "func": "msg.payload = (Math.random()*10+25).toFixed(1);\nreturn msg;",
+        "outputs": 1,
+        "x": 450,
+        "y": 280,
+        "wires": [
+            [
+                "mqtt_pub_temp"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_pub_temp",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "Pub Temp",
+        "topic": "home/temp",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "396d8c75ce10611f",
+        "x": 670,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "mqtt_sub_temp",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "Sub Temp",
+        "topic": "home/temp",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "e6e490782717a03b",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 250,
+        "y": 340,
+        "wires": [
+            [
+                "ui_temp_chart"
+            ]
+        ]
+    },
+    {
+        "id": "inject_humidity",
+        "type": "inject",
+        "z": "3361027cc6a4295c",
+        "name": "Simulate Humidity",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "6",
+        "once": true,
+        "onceDelay": 0.1,
+        "payloadType": "date",
+        "x": 250,
+        "y": 420,
+        "wires": [
+            [
+                "func_humidity"
+            ]
+        ]
+    },
+    {
+        "id": "func_humidity",
+        "type": "function",
+        "z": "3361027cc6a4295c",
+        "name": "Generate Humidity",
+        "func": "msg.payload = Math.floor(Math.random()*50+30);\nreturn msg;",
+        "outputs": 1,
+        "x": 450,
+        "y": 420,
+        "wires": [
+            [
+                "mqtt_pub_humidity"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_pub_humidity",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "Pub Humidity",
+        "topic": "home/humidity",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "82fbd6be21a85eae",
+        "x": 670,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "mqtt_sub_humidity",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "Sub Humidity",
+        "topic": "home/humidity",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "d6361c99729a4230",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 250,
+        "y": 480,
+        "wires": [
+            [
+                "ui_humidity_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_pub_light",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "Pub Light",
+        "topic": "home/light",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "abc67af25316df69",
+        "x": 670,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "mqtt_sub_light",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "Sub Light",
+        "topic": "home/light",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "abc67af25316df69",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 250,
+        "y": 620,
+        "wires": [
+            [
+                "debug_light"
+            ]
+        ]
+    },
+    {
+        "id": "debug_light",
+        "type": "debug",
+        "z": "3361027cc6a4295c",
+        "name": "Light Debug",
+        "active": true,
+        "x": 470,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "mqtt_pub_fan",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "Pub Fan",
+        "topic": "home/fan",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d6361c99729a4230",
+        "x": 670,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "mqtt_sub_fan",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "Sub Fan",
+        "topic": "home/fan",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "396d8c75ce10611f",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 250,
+        "y": 760,
+        "wires": [
+            [
+                "debug_fan"
+            ]
+        ]
+    },
+    {
+        "id": "debug_fan",
+        "type": "debug",
+        "z": "3361027cc6a4295c",
+        "name": "Fan Debug",
+        "active": true,
+        "x": 470,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "ui_light_switch",
+        "type": "ui_switch",
+        "z": "3361027cc6a4295c",
+        "name": "Light",
+        "group": "ui_group_home",
+        "order": 4,
+        "topic": "home/light",
+        "onvalue": "ON",
+        "offvalue": "OFF",
+        "x": 250,
+        "y": 560,
+        "wires": [
+            [
+                "mqtt_pub_light"
+            ]
+        ]
+    },
+    {
+        "id": "ui_fan_slider",
+        "type": "ui_slider",
+        "z": "3361027cc6a4295c",
+        "name": "Fan Speed",
+        "group": "ui_group_home",
+        "order": 5,
+        "topic": "home/fan",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "x": 250,
+        "y": 700,
+        "wires": [
+            [
+                "mqtt_pub_fan"
+            ]
+        ]
+    },
+    {
+        "id": "ui_energy_gauge",
+        "type": "ui_gauge",
+        "z": "3361027cc6a4295c",
+        "name": "Energy Usage",
+        "group": "592fb428681c8a9b",
+        "order": 1,
+        "width": "",
+        "height": "",
+        "gtype": "donut",
+        "title": "Energy (W)",
+        "label": "Watts",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 1000,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 470,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ui_humidity_gauge",
+        "type": "ui_gauge",
+        "z": "3361027cc6a4295c",
+        "name": "Humidity",
+        "group": "ui_group_home",
+        "order": 3,
+        "title": "Humidity %",
+        "label": "%",
+        "min": 0,
+        "max": 100,
+        "x": 470,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "ui_temp_chart",
+        "type": "ui_chart",
+        "z": "3361027cc6a4295c",
+        "name": "Temp Chart",
+        "group": "592fb428681c8a9b",
+        "order": 2,
+        "width": "",
+        "height": "",
+        "label": "Temperature",
+        "chartType": "line",
+        "xformat": "HH:mm:ss",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": "",
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 470,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "abc67af25316df69",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "d6361c99729a4230",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "396d8c75ce10611f",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e6e490782717a03b",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "82fbd6be21a85eae",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "592fb428681c8a9b",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "5baf894430616a65",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "5baf894430616a65",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "53a062a243b96804",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
