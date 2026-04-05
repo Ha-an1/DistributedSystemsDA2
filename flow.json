@@ -21,7 +21,7 @@
         "once": true,
         "onceDelay": 0.1,
         "payloadType": "date",
-        "x": 250,
+        "x": 590,
         "y": 140,
         "wires": [
             [
@@ -36,7 +36,7 @@
         "name": "Generate Energy (W)",
         "func": "msg.payload = Math.floor(Math.random()*800+100);\nreturn msg;",
         "outputs": 1,
-        "x": 450,
+        "x": 830,
         "y": 140,
         "wires": [
             [
@@ -58,7 +58,7 @@
         "correl": "",
         "expiry": "",
         "broker": "abc67af25316df69",
-        "x": 670,
+        "x": 1050,
         "y": 140,
         "wires": []
     },
@@ -74,11 +74,12 @@
         "nl": false,
         "rap": false,
         "inputs": 0,
-        "x": 250,
+        "x": 630,
         "y": 200,
         "wires": [
             [
-                "ui_energy_gauge"
+                "ui_energy_gauge",
+                "426f219f2d4c94ca"
             ]
         ]
     },
@@ -96,7 +97,7 @@
         "once": true,
         "onceDelay": 0.1,
         "payloadType": "date",
-        "x": 250,
+        "x": 630,
         "y": 280,
         "wires": [
             [
@@ -111,11 +112,13 @@
         "name": "Generate Temp",
         "func": "msg.payload = (Math.random()*10+25).toFixed(1);\nreturn msg;",
         "outputs": 1,
-        "x": 450,
+        "x": 830,
         "y": 280,
         "wires": [
             [
-                "mqtt_pub_temp"
+                "mqtt_pub_temp",
+                "7d7708696566b5cc",
+                "495690451c175b88"
             ]
         ]
     },
@@ -133,7 +136,7 @@
         "correl": "",
         "expiry": "",
         "broker": "396d8c75ce10611f",
-        "x": 670,
+        "x": 1280,
         "y": 280,
         "wires": []
     },
@@ -149,7 +152,7 @@
         "nl": false,
         "rap": false,
         "inputs": 0,
-        "x": 250,
+        "x": 630,
         "y": 340,
         "wires": [
             [
@@ -171,7 +174,7 @@
         "once": true,
         "onceDelay": 0.1,
         "payloadType": "date",
-        "x": 250,
+        "x": 630,
         "y": 420,
         "wires": [
             [
@@ -186,7 +189,7 @@
         "name": "Generate Humidity",
         "func": "msg.payload = Math.floor(Math.random()*50+30);\nreturn msg;",
         "outputs": 1,
-        "x": 450,
+        "x": 830,
         "y": 420,
         "wires": [
             [
@@ -208,7 +211,7 @@
         "correl": "",
         "expiry": "",
         "broker": "82fbd6be21a85eae",
-        "x": 670,
+        "x": 1050,
         "y": 420,
         "wires": []
     },
@@ -224,7 +227,7 @@
         "nl": false,
         "rap": false,
         "inputs": 0,
-        "x": 250,
+        "x": 630,
         "y": 480,
         "wires": [
             [
@@ -246,7 +249,7 @@
         "correl": "",
         "expiry": "",
         "broker": "abc67af25316df69",
-        "x": 670,
+        "x": 1050,
         "y": 560,
         "wires": []
     },
@@ -262,7 +265,7 @@
         "nl": false,
         "rap": false,
         "inputs": 0,
-        "x": 250,
+        "x": 630,
         "y": 620,
         "wires": [
             [
@@ -276,7 +279,7 @@
         "z": "3361027cc6a4295c",
         "name": "Light Debug",
         "active": true,
-        "x": 470,
+        "x": 850,
         "y": 620,
         "wires": []
     },
@@ -294,7 +297,7 @@
         "correl": "",
         "expiry": "",
         "broker": "d6361c99729a4230",
-        "x": 670,
+        "x": 1050,
         "y": 700,
         "wires": []
     },
@@ -310,7 +313,7 @@
         "nl": false,
         "rap": false,
         "inputs": 0,
-        "x": 250,
+        "x": 630,
         "y": 760,
         "wires": [
             [
@@ -324,7 +327,7 @@
         "z": "3361027cc6a4295c",
         "name": "Fan Debug",
         "active": true,
-        "x": 470,
+        "x": 850,
         "y": 760,
         "wires": []
     },
@@ -333,12 +336,27 @@
         "type": "ui_switch",
         "z": "3361027cc6a4295c",
         "name": "Light",
-        "group": "ui_group_home",
+        "label": "",
+        "tooltip": "",
+        "group": "592fb428681c8a9b",
         "order": 4,
+        "width": "",
+        "height": "",
+        "passthru": true,
+        "decouple": "false",
         "topic": "home/light",
+        "topicType": "str",
         "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
         "offvalue": "OFF",
-        "x": 250,
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 630,
         "y": 560,
         "wires": [
             [
@@ -351,13 +369,21 @@
         "type": "ui_slider",
         "z": "3361027cc6a4295c",
         "name": "Fan Speed",
-        "group": "ui_group_home",
+        "label": "",
+        "tooltip": "",
+        "group": "592fb428681c8a9b",
         "order": 5,
+        "width": "",
+        "height": "",
+        "passthru": true,
+        "outs": "all",
         "topic": "home/fan",
+        "topicType": "str",
         "min": 0,
         "max": 5,
         "step": 1,
-        "x": 250,
+        "className": "",
+        "x": 630,
         "y": 700,
         "wires": [
             [
@@ -389,7 +415,7 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 470,
+        "x": 850,
         "y": 200,
         "wires": []
     },
@@ -398,13 +424,26 @@
         "type": "ui_gauge",
         "z": "3361027cc6a4295c",
         "name": "Humidity",
-        "group": "ui_group_home",
+        "group": "592fb428681c8a9b",
         "order": 3,
+        "width": "",
+        "height": "",
+        "gtype": "gage",
         "title": "Humidity %",
         "label": "%",
+        "format": "",
         "min": 0,
         "max": 100,
-        "x": 470,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 850,
         "y": 480,
         "wires": []
     },
@@ -444,11 +483,101 @@
         "outputs": 1,
         "useDifferentColor": false,
         "className": "",
-        "x": 470,
+        "x": 850,
         "y": 340,
         "wires": [
             []
         ]
+    },
+    {
+        "id": "426f219f2d4c94ca",
+        "type": "debug",
+        "z": "3361027cc6a4295c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "b02f87a5e0729eea",
+        "type": "mqtt in",
+        "z": "3361027cc6a4295c",
+        "name": "",
+        "topic": "home/+/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "abc67af25316df69",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1450,
+        "y": 520,
+        "wires": [
+            [
+                "b440b64714084c74"
+            ]
+        ]
+    },
+    {
+        "id": "b440b64714084c74",
+        "type": "debug",
+        "z": "3361027cc6a4295c",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "7d7708696566b5cc",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "",
+        "topic": "home/livingroom/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "abc67af25316df69",
+        "x": 1440,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "495690451c175b88",
+        "type": "mqtt out",
+        "z": "3361027cc6a4295c",
+        "name": "",
+        "topic": "home/bedroom/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "abc67af25316df69",
+        "x": 1420,
+        "y": 360,
+        "wires": []
     },
     {
         "id": "abc67af25316df69",
@@ -625,7 +754,7 @@
         "hidden": false
     },
     {
-        "id": "53a062a243b96804",
+        "id": "d11561b9e65c2286",
         "type": "global-config",
         "env": [],
         "modules": {
